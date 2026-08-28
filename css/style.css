@@ -1,0 +1,284 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+#map {
+    height: 500px;
+    width: 100%;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    height: calc(100vh - 280px); /* Nav ve filter alanı için yer bırak */
+}
+
+.map-container,
+.list-container {
+    flex: 1;
+    min-width: 300px;
+    height: 100%;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.table-responsive {
+    flex: 1;
+    height: calc(500px - 60px); /* Harita yüksekliği - header yüksekliği */
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.card-header {
+    background-color: #f1f3f5;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    flex-shrink: 0;
+}
+
+.earthquake-popup {
+    max-width: 300px;
+}
+
+.earthquake-popup .magnitude {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.earthquake-popup .info {
+    margin-bottom: 0.5rem;
+}
+
+.magnitude-severe {
+    color: #dc3545;
+}
+
+.magnitude-moderate {
+    color: #ffc107;
+}
+
+.magnitude-light {
+    color: #28a745;
+}
+
+#connection-status {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.status-connected {
+    color: #28a745;
+}
+
+.status-disconnected {
+    color: #dc3545;
+}
+
+/* Tooltips için stil */
+.tooltip-inner {
+    max-width: 300px;
+}
+
+/* Tablo için stil */
+#deprem-listesi tr:hover {
+    cursor: pointer;
+    background-color: #e9ecef;
+}
+
+/* Öne çıkan deprem için stil */
+.highlighted-row {
+    background-color: #fff3cd !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Responsive düzenlemeler */
+@media (max-width: 991px) {
+    .main-content {
+        height: auto;
+        flex-direction: column;
+    }
+    
+    .map-container,
+    .list-container {
+        flex: none;
+        height: auto;
+    }
+    
+    #map {
+        height: 400px;
+    }
+    
+    .table-responsive {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    #map {
+        height: 350px;
+    }
+    
+    .table-responsive {
+        height: 350px;
+    }
+    
+    .main-content {
+        height: auto;
+    }
+}
+
+/* Marker için özel stil */
+.custom-marker-icon {
+    border-radius: 50%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-marker-light {
+    background-color: rgba(40, 167, 69, 0.8);
+}
+
+.custom-marker-moderate {
+    background-color: rgba(255, 193, 7, 0.8);
+}
+
+.custom-marker-severe {
+    background-color: rgba(220, 53, 69, 0.8);
+}
+
+/* Pulse animasyonu */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+        transform: scale(1.1);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        transform: scale(1);
+    }
+}
+
+/* Yeni deprem bildirim modalı */
+.modal-earthquake .modal-header {
+    background-color: #f8d7da;
+    border-bottom: 1px solid #f5c6cb;
+}
+
+.modal-earthquake .modal-body {
+    padding: 20px;
+}
+
+.modal-earthquake .magnitude {
+    font-size: 2rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.modal-earthquake .info-row {
+    margin-bottom: 10px;
+}
+
+.modal-earthquake .info-label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.modal-earthquake .modal-footer {
+    border-top: 1px solid #f5c6cb;
+    background-color: #f8f9fa;
+}
+
+/* Modal yanıp sönme animasyonu */
+.pulse-animation {
+    animation: modalPulse 1.5s infinite;
+}
+
+@keyframes modalPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+/* Filtre bölümü için stil */
+.filter-section {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-section .form-group {
+    margin-bottom: 10px;
+}
+
+.filter-section .btn-group {
+    margin-top: 10px;
+}
+
+#filter-info {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    display: none;
+}
+
+/* Bildirim ayarları */
+.notification-settings {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.notification-settings .form-check {
+    margin-bottom: 5px;
+}
+
+/* Veri bilgisi */
+.data-info {
+    font-size: 0.85rem;
+    color: #6c757d;
+} 
